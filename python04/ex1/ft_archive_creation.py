@@ -47,10 +47,15 @@ def main() -> None:
         content: str = read_file(filename)
         show_content(content)
         print(f"File '{filename}' closed")
-        create_file(filename)
     except OSError as err:
         print(f"Error opening file '{filename}': {err}")
         return
+
+    try:
+        create_file(filename)
+    except OSError as err:
+        print(f"Error opening file '{filename}': {err}")
+        print("Data not saved.")
 
 
 if __name__ == "__main__":
