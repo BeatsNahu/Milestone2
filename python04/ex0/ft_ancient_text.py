@@ -2,19 +2,16 @@ import sys
 import typing
 
 
-def open_file(file: str) -> typing.IO[str] | None:
-    try:
-        print(f"Accessing file '{file}'")
-        content = open(file, "r")
-        return content
-    except (OSError) as err:
-        print(f"Error opening file '{file}': {err}")
-        return None
+def read_file(filename: str) -> str:
+    file: typing.IO[str] = open(filename, "r")
+    content: str = file.read()
+    file.close()
+    return content
 
 
-def show_content(file: typing.IO[str]) -> None:
+def show_content(content: str) -> None:
     print("---\n")
-    print(file.read())
+    print(content)
     print("\n---")
 
 
@@ -24,13 +21,15 @@ def main() -> None:
         return
 
     print("=== Cyber Archives Recovery ===")
-    file: str = sys.argv[1]
-    file_opened: typing.IO[str] | None = open_file(file)
-    if file_opened is None:
+    filename: str = sys.argv[1]
+    try:
+        print(f"Accessing file '{filename}'")
+        content: str = read_file(filename)
+        show_content(content)
+        print(f"File '{filename}' closed")
+    except OSError as err:
+        print(f"Error opening file '{filename}': {err}")
         return
-    show_content(file_opened)
-    file_opened.close()
-    print(f"File '{file}' closed")
 
 
 if __name__ == "__main__":
