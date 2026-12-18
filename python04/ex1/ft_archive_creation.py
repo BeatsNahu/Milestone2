@@ -2,38 +2,36 @@ import sys
 import typing
 
 
-def get_file(archive: str) -> typing.IO[str] | None:
-    try:
-        print(f"Accessing file '{archive}'")
-        file = open(archive, "r")
-        return file
-    except (OSError) as err:
-        print(f"Error opening file '{archive}': {err}")
-        return None
+def read_file(filename: str) -> str:
+    file: typing.IO[str] = open(filename, "r")
+    content: str = file.read()
+    file.close()
+    return content
 
 
-def show_content(file: typing.IO[str]) -> None:
+def show_content(content: str) -> None:
     print("---\n")
-    print(file.read())
+    print(content)
     print("\n---")
 
 
-def new_file(content: str) -> None:
+def create_file(filename: str) -> None:
     print("\nTransform data:")
-    '''
-    creo un archivo nuevo en base a lo que tenia
-    en el archivo anterior(content)
-    '''
-    show_content(content)
-    store = input("Enter new file name (or empty): ")
-    if store is None:
+
+    content: str = read_file(filename)
+    lines: list[str] = content.splitlines()
+    transformed: str = "\n".join(f"{line}#" for line in lines)
+    show_content(transformed)
+
+    store: str = input("Enter new file name (or empty): ")
+    if store == "":
         print("Not saving data.")
         return
     else:
-        '''
-        guardo el content en store, si existe lo reemplazo
-        si no existe lo creo
-        '''
+        print(f"Saving data to '{store}'")
+        new_file: typing.IO[str] = open(store, "w")
+        new_file.write(transformed)
+        new_file.close()
         print(f"Data saved in file '{store}'")
 
 
@@ -43,14 +41,16 @@ def main() -> None:
         return
 
     print("=== Cyber Archives Recovery ===")
-    archive: str = sys.argv[1]
-    file: typing.IO[str] | None = get_file(archive)
-    if file is None:
+    filename: str = sys.argv[1]
+    try:
+        print(f"Accessing file '{filename}'")
+        content: str = read_file(filename)
+        show_content(content)
+        print(f"File '{filename}' closed")
+        create_file(filename)
+    except OSError as err:
+        print(f"Error opening file '{filename}': {err}")
         return
-    show_content(file)
-    content: str = file
-    file.close()
-    print(f"File '{archive}' closed")
 
 
 if __name__ == "__main__":
