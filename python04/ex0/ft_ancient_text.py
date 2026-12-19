@@ -4,9 +4,10 @@ import typing
 
 def read_file(filename: str) -> str:
     file: typing.IO[str] = open(filename, "r")
-    content: str = file.read()
-    file.close()
-    return content
+    try:
+        return file.read()
+    finally:
+        file.close()
 
 
 def show_content(content: str) -> None:
