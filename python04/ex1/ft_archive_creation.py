@@ -13,17 +13,22 @@ def read_file(filename: str) -> str:
 def show_content(content: str) -> None:
     print("---\n")
     print(content)
-    print("\n---")
+    print("---")
 
 
 def create_file(content: str) -> None:
     print("\nTransform data:")
 
     lines: list[str] = content.splitlines()
-    transformed: str = "\n".join(f"{line}#" for line in lines)
+    transformed: str = "".join(f"{line}#\n" for line in lines)
     show_content(transformed)
 
-    store: str = input("Enter new file name (or empty): ")
+    try:
+        store: str = input("Enter new file name (or empty): ")
+    except EOFError:
+        print()
+        store = ""
+
     if store == "":
         print("Not saving data.")
         return

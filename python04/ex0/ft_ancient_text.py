@@ -13,7 +13,7 @@ def read_file(filename: str) -> str:
 def show_content(content: str) -> None:
     print("---\n")
     print(content)
-    print("\n---")
+    print("---")
 
 
 def main() -> None:

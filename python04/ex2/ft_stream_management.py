@@ -13,14 +13,14 @@ def read_file(filename: str) -> str:
 def show_content(content: str) -> None:
     print("---\n")
     print(content)
-    print("\n---")
+    print("---")
 
 
 def create_file(content: str) -> None:
     print("\nTransform data:")
 
     lines: list[str] = content.splitlines()
-    transformed: str = "\n".join(f"{line}#" for line in lines)
+    transformed: str = "".join(f"{line}#\n" for line in lines)
     show_content(transformed)
 
     sys.stdout.write("Enter new file name (or empty): ")
