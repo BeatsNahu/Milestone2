@@ -4,9 +4,10 @@ import typing
 
 def read_file(filename: str) -> str:
     file: typing.IO[str] = open(filename, "r")
-    content: str = file.read()
-    file.close()
-    return content
+    try:
+        return file.read()
+    finally:
+        file.close()
 
 
 def show_content(content: str) -> None:
@@ -26,15 +27,19 @@ def create_file(content: str) -> None:
     if store == "":
         print("Not saving data.")
         return
-    else:
-        try:
-            print(f"Saving data to '{store}'")
-            new_file: typing.IO[str] = open(store, "w")
-            new_file.write(transformed)
+
+    new_file: typing.IO[str] | None = None
+    try:
+        print(f"Saving data to '{store}'")
+        new_file = open(store, "w")
+        new_file.write(transformed)
+        print(f"Data saved in file '{store}'.")
+    except OSError as err:
+        print(f"Error opening file '{store}': {err}")
+        print("Data not saved.")
+    finally:
+        if new_file is not None:
             new_file.close()
-            print(f"Data saved in file '{store}'.")
-        except OSError as err:
-            print(f"Error opening file '{store}': {err}")
 
 
 def main() -> None:
@@ -53,11 +58,7 @@ def main() -> None:
         print(f"Error opening file '{filename}': {err}")
         return
 
-    try:
-        create_file(content)
-    except OSError:
-        print("Data not saved.")
-        return
+    create_file(content)
 
 
 if __name__ == "__main__":
