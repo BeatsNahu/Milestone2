@@ -15,10 +15,9 @@ def show_content(content: str) -> None:
     print("\n---")
 
 
-def create_file(filename: str) -> None:
+def create_file(content: str) -> None:
     print("\nTransform data:")
 
-    content: str = read_file(filename)
     lines: list[str] = content.splitlines()
     transformed: str = "\n".join(f"{line}#" for line in lines)
     show_content(transformed)
@@ -26,16 +25,22 @@ def create_file(filename: str) -> None:
     sys.stdout.write("Enter new file name (or empty): ")
     sys.stdout.flush()
     user_input: str = sys.stdin.readline()
-    store: str = user_input.strip("\n")
+    store: str = user_input.strip("\r\n")
     if store == "":
         print("Not saving data.")
         return
     else:
-        print(f"Saving data to '{store}'")
-        new_file: typing.IO[str] = open(store, "w")
-        new_file.write(transformed)
-        new_file.close()
-        print(f"Data saved in file '{store}'")
+        try:
+            print(f"Saving data to '{store}'")
+            new_file: typing.IO[str] = open(store, "w")
+            new_file.write(transformed)
+            new_file.close()
+            print(f"Data saved in file '{store}'.")
+        except OSError as err:
+            sys.stderr.write(f"[STDERR] Error opening file '{store}': {err}\n")
+            sys.stderr.flush()
+            print("Data not saved.")
+            return
 
 
 def main() -> None:
@@ -43,24 +48,19 @@ def main() -> None:
         print(f"Usage: {sys.argv[0]} <file>")
         return
 
-    print("=== Cyber Archives Recovery ===")
+    print("=== Cyber Archives Recovery & Preservation ===")
     filename: str = sys.argv[1]
     try:
         print(f"Accessing file '{filename}'")
         content: str = read_file(filename)
         show_content(content)
-        print(f"File '{filename}' closed")
+        print(f"File '{filename}' closed.")
     except OSError as err:
-        sys.stderr.write(f"[STDERR] Error opening file '{filename}': {err}")
+        sys.stderr.write(f"[STDERR] Error opening file '{filename}': {err}\n")
         sys.stderr.flush()
         return
 
-    try:
-        create_file(filename)
-    except OSError as err:
-        sys.stderr.write(f"[STDERR] Error opening file '{filename}': {err}")
-        sys.stderr.flush()
-        print("Data not saved.")
+    create_file(content)
 
 
 if __name__ == "__main__":

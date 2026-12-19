@@ -26,7 +26,7 @@ def main() -> None:
         print(f"Accessing file '{filename}'")
         content: str = read_file(filename)
         show_content(content)
-        print(f"File '{filename}' closed")
+        print(f"File '{filename}' closed.")
     except OSError as err:
         print(f"Error opening file '{filename}': {err}")
         return
